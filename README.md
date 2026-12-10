@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/icon.png" alt="Logo de EdenMigrator" width="96">
+
 <img src="docs/preview-monitor.jpg" alt="Panel de EdenMigrator: monitor del servidor" width="880">
 
 # EdenMigrator
