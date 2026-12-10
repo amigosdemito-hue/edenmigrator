@@ -1,0 +1,19 @@
+name: EdenMigrator
+version: '${project.version}'
+main: com.eden.migrator.EdenMigratorPlugin
+description: Migracion total de datos entre cuentas, monitor del servidor y panel web de administracion.
+author: Gabi Studios
+api-version: '1.21'
+softdepend: [Vault, Essentials, LuckPerms, PlaceholderAPI, CoreProtect, LibertyBans, LiteBans, CMI, Jobs, mcMMO, GriefPrevention, WorldGuard, DeluxeTags, PlayerPoints, VotingPlugin, BetonQuest, HuskHomes, xUtilities, AuthMe]
+
+commands:
+  edenmigrator:
+    description: Recarga la configuracion del plugin.
+    usage: /edenmigrator reload
+    permission: eden.migrator.admin
+    aliases: [em, edenmig]
+
+permissions:
+  eden.migrator.admin:
+    description: Acceso al comando de administracion.
+    default: op

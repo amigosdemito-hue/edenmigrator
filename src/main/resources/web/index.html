@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EdenMigrator · Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="backdrop">
+  <span class="orb orb-a"></span>
+  <span class="orb orb-b"></span>
+  <span class="orb orb-c"></span>
+  <div class="grain"></div>
+</div>
+
+<main id="login" class="login-screen">
+  <form class="login-card" id="loginForm" autocomplete="off">
+    <div class="brand-mark">E</div>
+    <h1>EDEN<span>MIGRATOR</span></h1>
+    <p class="login-copy">Introduce la clave del panel. Esta en
+      <code>plugins/EdenMigrator/config.yml</code>.</p>
+    <label class="field">
+      <span>Clave de acceso</span>
+      <input id="tokenInput" type="password" placeholder="••••••••••••••••" spellcheck="false">
+    </label>
+    <button class="btn primary wide" type="submit">Entrar al panel</button>
+    <small id="loginError" class="error-line"></small>
+    <small class="hint">Conexion local y cifrada por el tunel del servidor.</small>
+  </form>
+</main>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-badge">E</div>
+      <div class="logo-text"><strong>EDEN</strong><span>MIGRATOR</span></div>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-view="migration"><i>⇄</i><span>Migracion</span></button>
+      <button class="nav-btn" data-view="monitor"><i>▤</i><span>Monitor</span></button>
+      <button class="nav-btn" data-view="online"><i>☰</i><span>Conectados</span></button>
+      <button class="nav-btn" data-view="network"><i>◎</i><span>Red e IPs</span></button>
+      <button class="nav-btn" data-view="players"><i>◉</i><span>Jugadores</span></button>
+      <button class="nav-btn" data-view="behavior"><i>⚠</i><span>Comportamiento</span></button>
+    </nav>
+    <div class="side-card">
+      <div class="side-row"><span class="dot live"></span><span id="sideState">Conectando</span></div>
+      <div class="side-meta"><span id="sideTps">TPS —</span><span id="sideUptime">—</span></div>
+    </div>
+    <div class="side-foot">
+      <span>v1.0 · Paper 1.21+ / 26.x</span>
+      <span id="sideHost" class="side-host hidden"></span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="titles">
+        <h2 id="viewTitle">Migracion de datos</h2>
+        <p id="viewSub">Mueve todos los datos de una cuenta a otra sin comandos.</p>
+      </div>
+      <div class="top-actions">
+        <div class="pill" id="pillOnline"><span class="dot"></span>0 / 0</div>
+        <button class="btn ghost" id="refreshBtn">Actualizar</button>
+        <button class="btn ghost" id="logoutBtn">Salir</button>
+      </div>
+    </header>
+
+    <section class="view active" id="view-migration">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="eyebrow">MIGRACION TOTAL</span>
+          <h3>Selecciona la cuenta que entrega sus datos</h3>
+          <p>Inventario, enderchest, homes, saldo, rangos, logros, estadisticas,
+            muertes, registros y datos de otros plugins. Todo pasa a la cuenta receptora.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b id="statPlayers">—</b><span>cuentas</span></div>
+          <div class="stat"><b id="statMigrations">—</b><span>migraciones</span></div>
+          <div class="stat"><b id="statOnline">—</b><span>en linea</span></div>
+        </div>
+      </div>
+
+      <div class="panel plugins-panel">
+        <div class="panel-head">
+          <h3>Complementos compatibles</h3>
+          <span class="badge" id="pluginCount">—</span>
+        </div>
+        <div class="plugin-grid" id="pluginGrid">
+          <div class="empty">Leyendo plugins del servidor…</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="typeChips">
+          <button class="chip active" data-type="all">Todas</button>
+          <button class="chip" data-type="java">Java Premium</button>
+          <button class="chip" data-type="offline">No Premium</button>
+          <button class="chip" data-type="bedrock">Bedrock</button>
+        </div>
+        <div class="search">
+          <span>⌕</span>
+          <input id="searchInput" placeholder="Buscar por nombre o UUID" spellcheck="false">
+        </div>
+      </div>
+
+      <div class="grid" id="playerGrid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-monitor">
+      <div class="mon-headline">
+        <div>
+          <span class="eyebrow">TELEMETRIA EN VIVO</span>
+          <h3>Rendimiento del servidor</h3>
+          <p>TPS, CPU, memoria y ping. Cada punto es una muestra real del servidor.</p>
+        </div>
+        <div class="live-tag" id="monLive"><span class="dot live"></span><span id="kpiUpdated">Muestra —</span></div>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi gold">
+          <div class="kpi-head"><span>TPS</span><span class="badge green">1 min</span></div>
+          <div class="kpi-value"><b id="kpiTps">—</b><small id="kpiTpsSub">—</small></div>
+          <canvas class="spark" id="sparkTps"></canvas>
+        </article>
+        <article class="kpi orange">
+          <div class="kpi-head"><span>CPU</span><span class="badge">proceso</span></div>
+          <div class="kpi-value"><b id="kpiCpu">—</b><small class="unit">%</small><small id="kpiCpuSub">—</small></div>
+          <canvas class="spark" id="sparkCpu"></canvas>
+        </article>
+        <article class="kpi blue">
+          <div class="kpi-head"><span>RAM</span><span class="badge blue">heap</span></div>
+          <div class="kpi-value"><b id="kpiRam">—</b><small class="unit">%</small><small id="kpiRamSub">—</small></div>
+          <canvas class="spark" id="sparkRam"></canvas>
+        </article>
+        <article class="kpi green">
+          <div class="kpi-head"><span>PING</span><span class="badge green">media</span></div>
+          <div class="kpi-value"><b id="kpiPing">—</b><small class="unit">ms</small><small id="kpiPingSub">—</small></div>
+          <canvas class="spark" id="sparkPing"></canvas>
+        </article>
+      </div>
+
+      <div class="mon-main">
+        <div class="panel chart-panel">
+          <div class="panel-head">
+            <div class="panel-title"><h3>TPS en el tiempo</h3><small id="chartRangeLabel">1 hora</small></div>
+            <div class="seg" id="rangeChips">
+              <button class="chip" data-range="15m">15 min</button>
+              <button class="chip active" data-range="1h">1 h</button>
+              <button class="chip" data-range="6h">6 h</button>
+              <button class="chip" data-range="24h">24 h</button>
+            </div>
+          </div>
+          <div class="legend" id="tpsLegend"></div>
+          <div class="chart-box" id="chartBox">
+            <canvas id="mainChart"></canvas>
+            <div class="chart-tip" id="chartTip"></div>
+          </div>
+        </div>
+        <div class="panel health-panel">
+          <div class="panel-head"><h3>Salud</h3><span class="badge green" id="healthBadge">—</span></div>
+          <div class="health-body">
+            <div class="rings">
+              <div class="ring small" id="cpuRing"><b id="cpuRingText">0%</b></div>
+              <div class="ring small blue" id="ramRing"><b id="ramRingText">0%</b></div>
+            </div>
+            <div class="ring-labels"><span>CPU</span><span>RAM</span></div>
+            <div class="health-rows" id="healthRows"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split mon-split">
+        <div class="panel chart-panel">
+          <div class="panel-head">
+            <div class="panel-title"><h3>Recursos</h3><small>CPU del proceso y memoria del heap</small></div>
+          </div>
+          <div class="legend" id="resLegend"></div>
+          <div class="chart-box res"><canvas id="resChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Mundos y servidor</h3><span class="badge" id="worldCount">—</span></div>
+          <div class="worlds" id="worldsBody"></div>
+          <div class="info-grid compact" id="serverInfo"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-online">
+      <div class="tab-hero">
+        <div class="tab-hero-main">
+          <span class="eyebrow">TAB DEL SERVIDOR</span>
+          <h3><span id="tabOnline">0</span> <small>/ <span id="tabMax">0</span> conectados</small></h3>
+          <p>Vista en vivo de quien esta dentro del servidor, con ping, mundo y sesion.</p>
+        </div>
+        <div class="tab-hero-side">
+          <div class="tab-metric"><span>Ping medio</span><b id="tabPing">—</b></div>
+          <div class="tab-metric"><span>Actualizado</span><b id="tabAt">—</b></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Jugadores en linea</h3>
+          <div class="seg" id="tabSort">
+            <button class="chip active" data-sort="name">Nombre</button>
+            <button class="chip" data-sort="ping">Ping</button>
+            <button class="chip" data-sort="time">Sesion</button>
+          </div>
+        </div>
+        <div class="tab-grid" id="tabGrid">
+          <div class="empty">Leyendo la lista de conectados…</div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <div class="panel-head"><h3>Detalle de la lista</h3><span class="badge" id="tabBadge">tab</span></div>
+        <div class="table-wrap">
+          <table class="table" id="tabTable">
+            <thead><tr>
+              <th>Jugador</th><th>Ping</th><th>Mundo</th><th>Modo</th>
+              <th>Vida</th><th>Sesion</th><th>Coordenadas</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-network">
+      <div class="net-strip">
+        <article class="net-stat"><span>IPs unicas</span><b id="netIps">0</b><small id="netPending">—</small></article>
+        <article class="net-stat"><span>Paises</span><b id="netCountries">0</b><small>geolocalizacion</small></article>
+        <article class="net-stat"><span>IPs compartidas</span><b id="netShared">0</b><small>varias cuentas</small></article>
+        <article class="net-stat"><span>Cuentas</span><b id="netAccounts">0</b><small>con IP registrada</small></article>
+      </div>
+
+      <div class="net-main">
+        <div class="panel map-panel">
+          <div class="panel-head">
+            <div class="panel-title"><h3>Mapa de conexiones</h3><small>Origen de cada IP registrada</small></div>
+            <span class="badge gold" id="mapCount">—</span>
+          </div>
+          <div class="map-box" id="mapBox">
+            <svg class="world" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" aria-label="Mapa mundial">
+              <defs>
+                <radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffb300" stop-opacity="0.55"></stop>
+                  <stop offset="100%" stop-color="#ffb300" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+              <path id="mapLand" class="map-land" d=""></path>
+              <g id="mapDots"></g>
+            </svg>
+            <div class="map-tip" id="mapTip"></div>
+            <div class="map-legend"><span><i class="dot gold"></i>1 cuenta</span><span><i class="dot red"></i>varias cuentas</span></div>
+          </div>
+        </div>
+        <div class="panel country-panel">
+          <div class="panel-head"><h3>Paises</h3><span class="badge">top 10</span></div>
+          <div class="country-list" id="countryList"><div class="empty small">Cargando…</div></div>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top:18px">
+        <div class="panel">
+          <div class="panel-head"><h3>Cuentas con la misma IP</h3><span class="badge gold">multi-cuenta</span></div>
+          <div class="shared-list" id="sharedList"><div class="empty small">Cargando…</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>IPs recientes</h3><span class="badge">registro</span></div>
+          <div class="ip-list" id="ipList"><div class="empty small">Cargando…</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-players">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Estado de cuentas</h3>
+          <span class="badge" id="historyBadge">Leyendo historial…</span>
+          <div class="search small">
+            <span>⌕</span>
+            <input id="playerSearch" placeholder="Filtrar jugadores" spellcheck="false">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="playersTable">
+            <thead>
+            <tr>
+              <th>Jugador</th><th>Tipo</th><th>Estado</th><th>Ping</th>
+              <th>Mundo</th><th>Tiempo jugado</th><th>Ultima conexion</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-behavior">
+      <div class="split">
+        <div class="panel">
+          <div class="panel-head"><h3>Muertes recientes</h3><span class="badge" id="deathCount">—</span></div>
+          <div class="feed" id="deathFeed"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Comportamiento sospechoso</h3><span class="badge" id="suspCount">—</span></div>
+          <div class="feed" id="suspFeed"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toasts" class="toasts"></div>
+<script src="/worldmap.js"></script>
+<script src="/charts.js"></script>
+<script src="/app.js"></script>
+<script src="/monitor.js"></script>
+</body>
+</html>

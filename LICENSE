@@ -1,0 +1,69 @@
+LICENCIA EDENMIGRATOR 1.0
+Uso personal · Prohibida la copia y el comercio
+Autor: Gabi Studios
+Copyright (c) 2026 Gabi Studios. Todos los derechos reservados.
+
+Esta licencia NO es una licencia de código abierto. El código se publica
+solo para consulta. Los derechos se reservan al autor.
+
+------------------------------------------------------------------
+1. PERMITIDO
+------------------------------------------------------------------
+1.1. Ver y leer el código fuente publicado en este repositorio.
+1.2. Descargar el plugin compilado (.jar) y usarlo en servidores de
+     Minecraft propios, sin ánimo de lucro y sin cobrar a terceros.
+1.3. Instalar el plugin en un servidor privado o público gratuito,
+     siempre que el uso no genere ingresos directos ni indirectos.
+
+------------------------------------------------------------------
+2. PROHIBIDO EL COMERCIO
+------------------------------------------------------------------
+2.1. Vender, alquilar, sublicenciar o prestar el plugin o su código.
+2.2. Incluirlo en un paquete, host, plantilla, curso o servicio de pago.
+2.3. Usarlo como gancho comercial, regalo promocional o ventaja de un
+     producto pagado.
+2.4. Cobrar por instalarlo, configurarlo o dar soporte sobre él.
+2.5. Usarlo en un servidor con tienda, rangos o cualquier forma de
+     monetización, salvo autorización escrita del autor.
+
+------------------------------------------------------------------
+3. PROHIBIDO COPIAR
+------------------------------------------------------------------
+3.1. Copiar, reproducir o reutilizar total o parcialmente el código.
+3.2. Redistribuirlo: subirlo a otros repositorios, webs, foros, Discords,
+     marketplaces, hosts o copias de seguridad públicas.
+3.3. Crear trabajos derivados: modificarlo, traducirlo, renombrarlo,
+     descompilarlo, desofuscarlo o extraer partes para otro proyecto.
+3.4. Hacer forks del repositorio o publicar mirrors.
+3.5. Quitar o cambiar los avisos de autoría y esta licencia.
+
+------------------------------------------------------------------
+4. EXCEPCIONES
+------------------------------------------------------------------
+4.1. El autor puede dar permiso escrito para un caso concreto. Ese
+     permiso vale solo para ese caso y no se extiende a otros.
+4.2. La ley aplicable puede reconocer derechos que no se pueden limitar
+     por licencia. Esta licencia no los restringe.
+
+------------------------------------------------------------------
+5. SIN GARANTIA
+------------------------------------------------------------------
+5.1. El software se entrega "tal cual", sin garantía de ningún tipo.
+5.2. El autor no responde por pérdida de datos, caídas, errores,
+     sanciones del host ni daños derivados del uso.
+5.3. Haz una copia de seguridad antes de migrar datos.
+
+------------------------------------------------------------------
+6. FIN DEL PERMISO
+------------------------------------------------------------------
+6.1. Cualquier incumplimiento termina el permiso de uso de forma
+     automática.
+6.2. Al terminar, hay que borrar todas las copias del plugin y del
+     código en tu poder.
+
+------------------------------------------------------------------
+7. LEY Y CONTACTO
+------------------------------------------------------------------
+7.1. Para permisos, dudas o reportes de copias no autorizadas, abre un
+     issue en este repositorio.
+7.2. El uso del software implica aceptar estos términos.

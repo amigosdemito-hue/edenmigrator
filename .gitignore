@@ -1,0 +1,29 @@
+# Compilación
+target/
+*.class
+*.jar
+
+# Datos locales del plugin
+*.db
+*.db-journal
+*.db-wal
+*.p12
+*.log
+run/
+server/
+
+# Configuración con claves reales
+config.local.yml
+.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Sistema
+.DS_Store
+Thumbs.db

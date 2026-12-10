@@ -1,0 +1,302 @@
+# ---------------------------------------------------------------
+#  EdenMigrator UI
+#  Migracion de datos entre cuentas + panel web de administracion
+# ---------------------------------------------------------------
+
+panel:
+  # Direccion donde escucha el panel.
+  # 127.0.0.1 = solo desde el propio servidor (recomendado, usa un tunel SSH).
+  # 0.0.0.0   = abierto a internet. Protege siempre el puerto.
+  bind: "127.0.0.1"
+  port: 8099
+  # Vacio = el plugin genera una clave en el primer arranque y la guarda aqui.
+  token: ""
+  # Cifrado del panel:
+  #   auto  = certificado propio del plugin, generado solo. El navegador
+  #           avisa una vez que el certificado es propio.
+  #   proxy = el subdominio del host termina el HTTPS y reenvia HTTP al panel.
+  #           Usalo con los subdominios con certificado del panel de tu host.
+  #   off   = HTTP sin cifrar (solo red local o tunel SSH).
+  https: auto
+  # Subdominio o IP publica del panel. Sin "https://" y sin puerto.
+  # Ejemplo: panel.miservidor.com
+  # Con https: proxy, el certificado valido lo pone el host.
+  public-host: ""
+  # Certificado .p12 propio (opcional). Sirve para HTTPS valido cuando el
+  # subdominio apunta directo al puerto. Ruta absoluta o archivo dentro de
+  # plugins/EdenMigrator. Vacio = el plugin genera su propio certificado.
+  keystore: ""
+  # Clave del .p12. Dejala igual a la clave de la clave privada.
+  keystore-password: ""
+  # Titulo que aparece arriba del panel.
+  brand: "EDEN MIGRATOR"
+  subtitle: "Panel de migracion y control"
+
+migration:
+  # Segundos que se espera a que el jugador salga y se guarde su datos.
+  freeze-timeout-seconds: 90
+  # Copia de seguridad de los archivos del receptor antes de escribir.
+  backup: true
+  # Reemplazar uuid/nombre en archivos de texto de otros plugins.
+  # false = solo informa donde aparece (mas seguro).
+  reference-rewrite: false
+  # Tamano maximo por archivo al buscar referencias, en MB.
+  reference-scan-limit-mb: 8
+  # Transferir el dinero por Vault ademas de la copia de Essentials.
+  # Dejalo en false si usas EssentialsX para evitar duplicar el saldo.
+  economy-via-vault: false
+  # Datos propios del plugin (muertes, chats, sesiones, sanciones).
+  migrate-internal-db: true
+  kick-message: "<red>Migracion de datos en curso.</red> <gray>Vuelve en unos minutos.</gray>"
+
+# ---------------------------------------------------------------
+#  Bases MySQL de otros plugins
+#  Activa solo las que uses. Si el plugin usa SQLite, deja
+#  enabled: false y EdenMigrator lee su archivo .db.
+#  table-prefix filtra las tablas. Vacio = todas las tablas.
+# ---------------------------------------------------------------
+databases:
+  dhome:
+    enabled: false
+    host: "127.0.0.1"
+    port: 3306
+    database: "dhome"
+    user: "root"
+    password: ""
+    table-prefix: ""
+  xconomy:
+    enabled: false
+    host: "127.0.0.1"
+    port: 3306
+    database: "xconomy"
+    user: "root"
+    password: ""
+    table-prefix: ""
+  coinsengine:
+    enabled: false
+    host: "127.0.0.1"
+    port: 3306
+    database: "coinsengine"
+    user: "root"
+    password: ""
+    table-prefix: ""
+  cmi:
+    enabled: false
+    host: "127.0.0.1"
+    port: 3306
+    database: "cmi"
+    user: "root"
+    password: ""
+    table-prefix: "CMI_"
+  huskhomes:
+    enabled: false
+    host: "127.0.0.1"
+    port: 3306
+    database: "huskhomes"
+    user: "root"
+    password: ""
+    table-prefix: "huskhomes_"
+  jobs:
+    enabled: false
+    host: "127.0.0.1"
+    port: 3306
+    database: "jobs"
+    user: "root"
+    password: ""
+    table-prefix: ""
+  playerpoints:
+    enabled: false
+    host: "127.0.0.1"
+    port: 3306
+    database: "playerpoints"
+    user: "root"
+    password: ""
+    table-prefix: ""
+  votingplugin:
+    enabled: false
+    host: "127.0.0.1"
+    port: 3306
+    database: "votingplugin"
+    user: "root"
+    password: ""
+    table-prefix: ""
+  betonquest:
+    enabled: false
+    host: "127.0.0.1"
+    port: 3306
+    database: "betonquest"
+    user: "root"
+    password: ""
+    table-prefix: ""
+  lands:
+    enabled: false
+    host: "127.0.0.1"
+    port: 3306
+    database: "lands"
+    user: "root"
+    password: ""
+    table-prefix: ""
+  economyshopgui:
+    enabled: false
+    host: "127.0.0.1"
+    port: 3306
+    database: "economyshopgui"
+    user: "root"
+    password: ""
+    table-prefix: ""
+  nlogin:
+    enabled: false
+    host: "127.0.0.1"
+    port: 3306
+    database: "nlogin"
+    user: "root"
+    password: ""
+    table-prefix: ""
+  litebans:
+    enabled: false
+    host: "127.0.0.1"
+    port: 3306
+    database: "litebans"
+    user: "root"
+    password: ""
+    table-prefix: "litebans_"
+
+# ---------------------------------------------------------------
+#  Plugins externos
+#  true = EdenMigrator intenta migrar los datos de ese plugin.
+#  Los plugins no instalados se omiten solos.
+# ---------------------------------------------------------------
+plugins:
+  essentials:
+    enabled: true
+  luckperms:
+    enabled: true
+  vault:
+    enabled: true
+  griefprevention:
+    enabled: true
+  mcmmo:
+    enabled: true
+  deluxetags:
+    enabled: true
+  worldguard:
+    enabled: true
+  dhome:
+    enabled: true
+  dhome_mysql:
+    enabled: true
+  dyhomes:
+    enabled: true
+  huskhomes:
+    enabled: true
+  xconomy:
+    enabled: true
+  coinsengine:
+    enabled: true
+  cmi:
+    enabled: true
+  jobs:
+    enabled: true
+  playerpoints:
+    enabled: true
+  votingplugin:
+    enabled: true
+  betonquest:
+    enabled: true
+  litebans:
+    enabled: true
+  # Plugins de paga y tiendas.
+  lands:
+    enabled: true
+  economyshopgui:
+    enabled: true
+  nlogin:
+    enabled: true
+  nlogin_sql:
+    enabled: true
+  # Detecta solo cualquier otro plugin: archivos con el uuid del jugador y
+  # filas con uuid en sus bases SQLite. Desactivado = solo la lista de arriba.
+  auto:
+    enabled: true
+  # Plugins propios. Tipos: file, yaml, sqlite, mysql.
+  # Placeholders: {uuid}, {uuid_plain}, {name}
+  # Ejemplo:
+  # extra:
+  #   - id: "miplugin"
+  #     label: "Mi Plugin"
+  #     type: "file"
+  #     folder: "MiPlugin/userdata"
+  #     file: "{uuid}.yml"
+  #     key: "uuid"
+  #   - id: "miplugin_mysql"
+  #     label: "Mi Plugin MySQL"
+  #     type: "mysql"
+  #     database: "miplugin"
+  #     table-prefix: "miplugin_"
+  extra: []
+
+# ---------------------------------------------------------------
+#  Monitor del servidor
+#  TPS, CPU, RAM y ping. El historial se guarda en data.db.
+# ---------------------------------------------------------------
+monitor:
+  # Segundos entre muestras. 5 = buen detalle sin cargar el servidor.
+  interval-seconds: 5
+  # Horas de historial que guardan las graficas.
+  history-hours: 24
+  # Geolocalizacion de IPs de los jugadores (estilo Plan).
+  # Usa ip-api.com: gratis, sin clave. Solo IPs publicas.
+  # Si el host bloquea HTTP, cambia endpoint por:
+  #   https://ipwho.is/{ip}
+  # El lector acepta los dos formatos: lat/lon y latitude/longitude.
+  geo:
+    enabled: true
+    endpoint: "http://ip-api.com/json/{ip}?fields=status,country,countryCode,regionName,city,isp,as,lat,lon,proxy,hosting"
+    cache-days: 30
+    # Consultas por minuto. ip-api gratuito permite 45.
+    requests-per-minute: 40
+    # Si una IP falla, se reintenta despues de estos minutos.
+    # Despues de max-attempts intentos queda marcada como error.
+    retry-minutes: 15
+    max-attempts: 5
+
+# ---------------------------------------------------------------
+#  Historial completo del servidor
+#  Al arrancar, EdenMigrator lee los archivos que ya estaban en el
+#  servidor antes de instalar el plugin: datos de jugador, estadisticas,
+#  logros, Essentials, otros plugins, sus bases SQLite y los logs.
+#  Asi aparecen todas las cuentas antiguas en el panel, con su ultima
+#  conexion, aunque ya no entren nunca mas.
+# ---------------------------------------------------------------
+history:
+  # false = no lee archivos antiguos del servidor.
+  enabled: true
+  # Escanea solo cuando el plugin arranca.
+  scan-on-start: true
+  # Horas entre escaneos automaticos. 0 = solo la primera vez.
+  rescan-hours: 6
+  # Leer logs de consola (nombres, UUIDs e IPs de conexiones antiguas).
+  read-logs: true
+  # Maximo de archivos de log a leer, empezando por los mas nuevos.
+  max-log-files: 800
+  # Leer bases SQLite de otros plugins (CoreProtect, etc.).
+  read-plugin-databases: true
+
+suspicion:
+  chat-window-seconds: 10
+  chat-max-messages: 8
+  command-window-seconds: 10
+  command-max-messages: 12
+  rejoin-window-seconds: 120
+  rejoin-max: 5
+  block-window-seconds: 3
+  block-max-breaks: 40
+  alert-weight: 6
+
+status:
+  # Numero de muertes y mensajes que guarda por jugador.
+  keep-deaths: 200
+  keep-chats: 3000
+  keep-commands: 3000
+  # Borra registros mas viejos que estos dias (0 = nunca).
+  retention-days: 120
